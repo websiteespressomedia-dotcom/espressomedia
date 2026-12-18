@@ -1,3 +1,4 @@
+import { useState } from "react";
 import ReelVideoPlayer from "./ReelVideoPlayer.jsx";
 
 // "All Reels": an endless strip of reels moving right to left.
@@ -18,14 +19,36 @@ const REELS = [
 
 function ReelCard({ code, handle, hidden }) {
   const reelUrl = `https://www.instagram.com/reel/${code}/`;
+  // If the MP4 can't load (file missing), show a link to the reel on Instagram instead
+  const [missing, setMissing] = useState(false);
   return (
     <div className="flex-shrink-0 pr-4 md:pr-6" aria-hidden={hidden || undefined}>
       <div className="relative w-[230px] md:w-[260px] aspect-[9/16] rounded-2xl overflow-hidden bg-[#291b03]/5 border border-[#cca027]/20 shadow-[0_15px_40px_rgba(41,27,3,0.12)]">
-        <ReelVideoPlayer
-          src={`/reels/${code}.mp4`}
-          title={handle ? `Reel by @${handle}` : "Instagram reel"}
-          hidden={hidden}
-        />
+        {missing ? (
+          <a
+            href={reelUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={hidden ? -1 : undefined}
+            className="group absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-b from-[#E0CD94]/45 to-[#E0CD94]/15 text-[#291b03]"
+          >
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#fbf8f3] text-[#cca027] shadow-[0_10px_30px_rgba(204,160,39,0.25)] group-hover:scale-110 transition-transform duration-500">
+              <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span className="font-serif text-lg tracking-tight">Watch on Instagram</span>
+          </a>
+        ) : (
+          <ReelVideoPlayer
+            src={`/reels/${code}.mp4`}
+            title={handle ? `Reel by @${handle}` : "Instagram reel"}
+            hidden={hidden}
+            onError={() => setMissing(true)}
+          />
+        )}
       </div>
       <a
         href={reelUrl}

@@ -101,18 +101,39 @@ export default function Careers() {
     // Add class for custom page font overrides if needed
     document.body.classList.add("gothic-only-page");
 
-    // Scroll to top
-    try {
-      if (window.lenis) {
-        window.lenis.scrollTo(0, { immediate: true });
-      } else {
-        window.scrollTo(0, 0);
+    const jumpTo = (top) => {
+      try {
+        if (window.lenis) {
+          window.lenis.scrollTo(top, { immediate: true, force: true });
+        } else {
+          window.scrollTo(0, top);
+        }
+      } catch (e) {
+        window.scrollTo(0, top);
       }
-    } catch (e) {
-      window.scrollTo(0, 0);
+    };
+
+    // A link like /careers#positions opens at that section; anything else starts at the top
+    const jumpToHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const el = id && document.getElementById(id);
+      if (!el) return;
+      const offset = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      jumpTo(el.getBoundingClientRect().top + window.scrollY - offset);
+    };
+
+    let timers = [];
+    if (window.location.hash) {
+      // once now, once more after images/fonts have settled the layout
+      timers = [setTimeout(jumpToHash, 50), setTimeout(jumpToHash, 700)];
+    } else {
+      jumpTo(0);
     }
+    window.addEventListener("hashchange", jumpToHash);
 
     return () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener("hashchange", jumpToHash);
       document.body.classList.remove("gothic-only-page");
     };
   }, []);

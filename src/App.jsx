@@ -15,7 +15,7 @@ import BrandingLayout from "./branding/BrandingLayout.jsx";
 
 function AppContent() {
   const location = useLocation();
-  const isBranding = location.pathname === "/branding";
+  const isBranding = location.pathname === "/growth-marketing";
 
   return (
     <div className="bg-black">
@@ -30,7 +30,7 @@ function AppContent() {
         <Route path="/careers" element={<Careers />} />
 
         {/* Direct Branding URL only */}
-        <Route path="/branding" element={<BrandingLayout />} />
+        <Route path="/growth-marketing" element={<BrandingLayout />} />
       </Routes>
 
       {!isBranding && <Footer />}

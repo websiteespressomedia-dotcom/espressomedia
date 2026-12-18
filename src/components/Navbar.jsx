@@ -126,13 +126,14 @@ export default function Navbar() {
     >
       <div className="max-w-full mx-auto flex items-center justify-between h-20">
         {/* Logo */}
-        <Link to="/">
-          <motion.h1
-            whileHover={{ scale: 1.02 }}
-            className="text-2xl md:text-xl lg:text-2xl font-serif text-espresso cursor-pointer"
-          >
-            The Espresso Media
-          </motion.h1>
+        <Link to="/" className="flex items-center shrink-0">
+          <motion.img
+            whileHover={{ scale: 1.03 }}
+            src="/espresso-white-logo.png"
+            alt="The Espresso Media"
+            className="h-12 md:h-10 lg:h-[52px] w-auto object-contain select-none"
+            draggable={false}
+          />
         </Link>
 
         {/* Desktop Navigation */}
